@@ -1,5 +1,7 @@
 # dsh-ascii-ocean-backdrop
 
+[中文](README.zh.md) | English
+
 A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) plugin that
 runs the living ASCII ocean from [`ascii-sharks`](https://github.com/stackedlol/ascii-sharks)
 behind the new-session home screen: four sharks, schooling fish and cyan wakes,
