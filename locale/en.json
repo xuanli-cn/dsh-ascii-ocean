@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "ASCII ocean backdrop",
+    "description": "Runs the ascii-sharks living ocean behind the new-session home screen: four sharks, schooling fish and cyan wakes swim below the headline and the composer, and the school scatters from your pointer. It is a real background layer there — painted above the Conversation's background and below its content, the same seat the shipped home whale uses — so it never covers a control. It follows the light and dark theme, redraws at 30 fps, pauses while the tab is hidden, and holds one still frame when reduced motion is on. Conversations keep DSH's opaque chat surface, so the ocean is not painted once a Session is open. Disable it in Plugins to remove it."
+  }
+}
