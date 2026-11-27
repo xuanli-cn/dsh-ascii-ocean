@@ -47,7 +47,7 @@ dsh plugin --profile web add github:xuanli-cn/dsh-ascii-ocean
 `allowBuilds` 授权。想固定版本，可以追加 tag 或提交：
 
 ```sh
-dsh plugin --profile web add github:xuanli-cn/dsh-ascii-ocean#v1.0.0
+dsh plugin --profile web add github:xuanli-cn/dsh-ascii-ocean#v1.1.0
 ```
 
 卸载：`dsh plugin --profile web remove dsh-ascii-ocean-backdrop`，或在

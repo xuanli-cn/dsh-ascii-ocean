@@ -54,7 +54,7 @@ installing it needs no build step and no `allowBuilds` permission. To pin a
 revision, append the tag or commit:
 
 ```sh
-dsh plugin --profile web add github:xuanli-cn/dsh-ascii-ocean#v1.0.0
+dsh plugin --profile web add github:xuanli-cn/dsh-ascii-ocean#v1.1.0
 ```
 
 Remove it with `dsh plugin --profile web remove dsh-ascii-ocean-backdrop`, or
