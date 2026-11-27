@@ -11,23 +11,33 @@
     "ascii",
     "background"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xuanli-cn/dsh-ascii-ocean.git"
+  },
+  "homepage": "https://github.com/xuanli-cn/dsh-ascii-ocean",
+  "bugs": {
+    "url": "https://github.com/xuanli-cn/dsh-ascii-ocean/issues"
+  },
   "exports": {
     ".": "./index.js",
-    "./client": "./client.js",
+    "./client": "./dist/client.js",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg"
   },
   "files": [
+    "dist/client.js",
     "index.js",
-    "client.js",
     "cordis.patch.yml",
     "locale/*.json",
     "README.md",
+    "README.zh.md",
     "icon.svg"
   ],
   "scripts": {
-    "build": "esbuild src/entry.js --bundle --format=iife --target=chrome110 --outfile=client.js",
-    "check": "node --check client.js"
+    "build": "node scripts/build.mjs",
+    "build:dev": "node scripts/build.mjs --dev",
+    "check": "node --check dist/client.js"
   },
   "devDependencies": {
     "esbuild": "^0.28.2"
@@ -43,13 +53,5 @@
         "@deepseek-ai/dsh-client-ui-conversation"
       ]
     }
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/xuanli-cn/dsh-ascii-ocean.git"
-  },
-  "homepage": "https://github.com/xuanli-cn/dsh-ascii-ocean",
-  "bugs": {
-    "url": "https://github.com/xuanli-cn/dsh-ascii-ocean/issues"
   }
 }

@@ -49,39 +49,55 @@ From the CLI, in the profile you boot (for example `web`):
 dsh plugin --profile web add github:xuanli-cn/dsh-ascii-ocean
 ```
 
-The repository ships the built browser artifact (`client.js`), so installing it
-needs no build step and no `allowBuilds` permission. To pin a revision, append
-the commit: `github:xuanli-cn/dsh-ascii-ocean#<sha>`.
+The repository ships the built browser artifact (`dist/client.js`), so
+installing it needs no build step and no `allowBuilds` permission. To pin a
+revision, append the tag or commit:
+
+```sh
+dsh plugin --profile web add github:xuanli-cn/dsh-ascii-ocean#v1.0.0
+```
 
 Remove it with `dsh plugin --profile web remove dsh-ascii-ocean-backdrop`, or
 disable it in **Settings → Plugins**.
 
 ## How it works
 
+DSH loads exactly one browser artifact per package, so the source is split into
+small modules and `dist/client.js` is their build output.
+
 | File | Role |
 | --- | --- |
 | `package.json` | Bundle manifest: `dsh.bundle.patch` plus the `dsh.client` browser artifact. |
 | `cordis.patch.yml` | Inserts the plugin row. |
 | `index.js` | Host half; the plugin is Client-only, so this only exists for the inventory row. |
-| `src/entry.js` | Browser entry: the hero frame layer, canvas, simulation driver. |
-| `client.js` | Built artifact loaded by the Web GUI (what users install). |
+| `src/entry.js` | Browser entry: the module-loader factory, `inject`, `apply`, and the slot registration. |
+| `src/layer.js` | The `conversation.hero.frame` layer and the canvas it mounts while `hero`. |
+| `src/ocean.js` | Simulation driver: fixed step, resize, theme follow, pointer, pause, reduced motion. |
+| `src/renderer.js` | Renderer subclass that gives the canvas an alpha stage instead of a black one. |
+| `src/config.js` | Dials: shark cast, fish count, opacity, timings, plugin id. |
+| `dist/client.js` | Built artifact loaded by the Web GUI — **generated, do not edit**. |
 | `upstream/src/` | Vendored `ascii-sharks` sources, MIT, at upstream commit `fff1af0`. |
 | `locale/` | Display metadata (English and Chinese). |
 | `icon.svg` | Plugin icon. |
 
-Rebuild the artifact after changing `src/entry.js`:
+Rebuild the artifact after changing `src/`:
 
 ```sh
 npm install
-npm run build      # esbuild src/entry.js --bundle --format=iife --target=chrome110 --outfile=client.js
+npm run build       # minified dist/client.js (what ships)
+npm run build:dev   # readable, unminified, for debugging
+npm run check       # node --check on the artifact
 ```
 
-The bundle must stay in the module-loader form (`window.__ModuleLoader__.load`
-with a factory that receives `require` and returns `{ inject, apply }`).
+`dist/client.js` comes from [`scripts/build.mjs`](scripts/build.mjs). It must stay
+one self-contained IIFE in the module-loader form (`window.__ModuleLoader__.load`
+with a factory that receives `require` and returns `{ inject, apply }`); React is
+resolved through that `require` against the shell's shared module table rather
+than bundled.
 
-Tuning lives at the top of `src/entry.js`: `SHARKS`, `FISH`, and `OPACITY`
-(`0.42`) set the cast, population and how strongly the art reads behind the
-home screen.
+Dials live in [`src/config.js`](src/config.js): `SHARKS`, `FISH` and `OPACITY`
+(`0.42`) set the cast, population and how strongly the art reads behind the home
+screen.
 
 ## License
 
