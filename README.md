@@ -36,8 +36,9 @@ t'                            ''XSSS8SSX%XX8#.    %XSX%
 
 ## Install
 
-From the DSH Web GUI: **Settings → Plugins → Add plugin**, and enter this
-repository's address:
+In the DSH Web GUI, open **Plugins** in the sidebar — the installer lives on
+that page, not under Settings — choose **Add plugin**, and paste this
+repository's address into the *package name or address* field:
 
 ```
 https://github.com/xuanli-cn/dsh-ascii-ocean
@@ -57,8 +58,34 @@ revision, append the tag or commit:
 dsh plugin --profile web add github:xuanli-cn/dsh-ascii-ocean#v1.1.0
 ```
 
+### Installation fails with `spawn pnpm ENOENT`
+
+```
+Command failed with ENOENT: pnpm add 'https://github.com/xuanli-cn/dsh-ascii-ocean' ...
+spawn pnpm ENOENT
+```
+
+DSH installs every plugin through the pnpm package manager, and DSH does not
+bundle pnpm. When no `pnpm` executable is on `PATH`, the install fails before
+DSH even reads this repository, so the plugin is not involved. Install pnpm once
+and add the plugin again; a running DSH picks it up without a restart:
+
+```sh
+npm install -g pnpm    # or: corepack enable pnpm
+pnpm -v
+```
+
+If pnpm is installed somewhere `PATH` does not cover, point DSH at the binary
+instead by adding this row to your profile's `cordis.patch.yml`:
+
+```yaml
+- id: plugin-manager
+  config:
+    pnpmCommand: /absolute/path/to/pnpm
+```
+
 Remove it with `dsh plugin --profile web remove dsh-ascii-ocean-backdrop`, or
-disable it in **Settings → Plugins**.
+disable it on the **Plugins** page.
 
 ## How it works
 

@@ -31,7 +31,8 @@ t'                            ''XSSS8SSX%XX8#.    %XSX%
 
 ## 安装
 
-在 DSH Web 界面：**设置 → 插件 → 添加插件**，填入本仓库地址：
+在 DSH 侧边栏打开**插件**页——安装入口在这个页面里，不在「设置」下面——点
+**添加插件**，把本仓库地址填进「包名或地址」输入框：
 
 ```
 https://github.com/xuanli-cn/dsh-ascii-ocean
@@ -50,8 +51,32 @@ dsh plugin --profile web add github:xuanli-cn/dsh-ascii-ocean
 dsh plugin --profile web add github:xuanli-cn/dsh-ascii-ocean#v1.1.0
 ```
 
-卸载：`dsh plugin --profile web remove dsh-ascii-ocean-backdrop`，或在
-**设置 → 插件**里停用。
+### 安装报错 `spawn pnpm ENOENT`
+
+```
+Command failed with ENOENT: pnpm add 'https://github.com/xuanli-cn/dsh-ascii-ocean' ...
+spawn pnpm ENOENT
+```
+
+DSH 通过 pnpm 安装所有插件，而 DSH 自身不附带 pnpm。当 `PATH` 里没有 `pnpm`
+可执行文件时，安装会在读取本仓库之前就失败，所以这和插件本身无关。装一次 pnpm
+再重新添加即可；运行中的 DSH 不用重启就能读到：
+
+```sh
+npm install -g pnpm    # 或用 corepack enable pnpm
+pnpm -v
+```
+
+如果 pnpm 装在 `PATH` 覆盖不到的位置，也可以不折腾 PATH，直接在你的 profile 的
+`cordis.patch.yml` 里加一行指过去：
+
+```yaml
+- id: plugin-manager
+  config:
+    pnpmCommand: /path/to/pnpm
+```
+
+卸载：`dsh plugin --profile web remove dsh-ascii-ocean-backdrop`，或在**插件**页停用。
 
 ## 工作原理
 
